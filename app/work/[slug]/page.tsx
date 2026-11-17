@@ -30,10 +30,10 @@ function Figure({
       <img
         src={image.src}
         alt={image.alt}
-        className="w-full border border-neutral-200"
+        className="w-full border border-line"
       />
       {filled(image.caption) ? (
-        <figcaption className="mt-2 text-sm text-neutral-600">
+        <figcaption className="mt-2 text-sm text-muted">
           {image.caption}
         </figcaption>
       ) : null}
@@ -64,10 +64,10 @@ export default async function ProjectPage({
         <h1 className="text-3xl font-semibold tracking-tight">{project.name}</h1>
         <p className="mt-3 max-w-xl">{project.outcome}</p>
         {project.stack.length > 0 ? (
-          <p className="mt-3 text-sm text-neutral-600">{project.stack.join(" · ")}</p>
+          <p className="mt-3 text-sm text-muted">{project.stack.join(" · ")}</p>
         ) : null}
         {filled(project.stackNote) ? (
-          <p className="mt-1 text-sm text-neutral-600">{project.stackNote}</p>
+          <p className="mt-1 text-sm text-muted">{project.stackNote}</p>
         ) : null}
         {links.length > 0 ? (
           <p className="mt-3 flex flex-wrap gap-x-4 text-sm">
@@ -88,7 +88,7 @@ export default async function ProjectPage({
 
         {project.whatItDoes.length > 0 ? (
           <section className="mt-10">
-            <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+            <h2 className="micro">
               What it does
             </h2>
             <ul className="mt-3 list-disc space-y-1 pl-4">
@@ -104,7 +104,7 @@ export default async function ProjectPage({
 
         {filled(project.howItsBuilt) ? (
           <section className="mt-10">
-            <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+            <h2 className="micro">
               How it&apos;s built
             </h2>
             <p className="mt-3">{project.howItsBuilt}</p>
@@ -113,7 +113,7 @@ export default async function ProjectPage({
 
         {filled(project.howItsTested) ? (
           <section className="mt-10">
-            <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+            <h2 className="micro">
               How it&apos;s tested
             </h2>
             <p className="mt-3">{project.howItsTested}</p>

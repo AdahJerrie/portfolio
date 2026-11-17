@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Atmosphere } from "@/components/Atmosphere";
 import { SiteFooter } from "@/components/SiteFooter";
 import { person } from "@/content/site";
 import "./globals.css";
@@ -17,8 +18,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen antialiased">
-        {children}
-        <SiteFooter />
+        <Atmosphere />
+        <div className="relative z-10">
+          {children}
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

@@ -21,7 +21,7 @@ export default function HomePage() {
     <>
       <SiteHeader home />
       <main className="mx-auto max-w-3xl px-5">
-        <section className="flex flex-col gap-5 py-8 sm:flex-row sm:items-start sm:gap-6 sm:py-10">
+        <section className="panel mt-8 flex flex-col gap-5 px-4 py-6 sm:flex-row sm:items-start sm:gap-6 sm:px-5">
           {filled(person.headshot) ? (
             <img
               src={person.headshot}
@@ -37,8 +37,8 @@ export default function HomePage() {
             </h1>
             <p className="mt-1 text-lg">{person.role}</p>
             <p className="mt-4 max-w-xl">{person.seeking}</p>
-            <p className="mt-3 max-w-xl text-neutral-800">{person.proof}</p>
-            <p className="mt-4 text-sm text-neutral-600">{person.location}</p>
+            <p className="mt-3 max-w-xl text-ink">{person.proof}</p>
+            <p className="mt-4 text-sm text-muted">{person.location}</p>
             <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {heroLinks.map((link) => (
                 <a
@@ -55,11 +55,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="work" className="scroll-mt-6 border-t border-neutral-200 py-8">
-          <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+        <section id="work" className="scroll-mt-6 border-t border-line py-8">
+          <h2 className="micro">
             Selected work
           </h2>
-          <ol className="mt-4 divide-y divide-neutral-200 border-y border-neutral-200">
+          <ol className="mt-4 divide-y divide-line border-y border-line">
             {projects.map((project) => {
               const stack =
                 project.cardStack.length > 0 ? project.cardStack : project.stack;
@@ -67,17 +67,17 @@ export default function HomePage() {
                 <li key={project.slug}>
                   <Link
                     href={`/work/${project.slug}`}
-                    className="block py-4 hover:bg-neutral-50"
+                    className="block py-4 hover:bg-white/5"
                   >
                     <span className="font-semibold">{project.name}</span>
-                    <span className="mt-1 block text-neutral-800">
+                    <span className="mt-1 block text-ink">
                       {project.outcome}
                     </span>
-                    <span className="mt-2 block text-sm text-neutral-600">
+                    <span className="mt-2 block text-sm text-muted">
                       {stack.join(" · ")}
                     </span>
                     {filled(project.ownership) ? (
-                      <span className="mt-1 block text-sm text-neutral-600">
+                      <span className="mt-1 block text-sm text-muted">
                         {project.ownership}
                       </span>
                     ) : null}
@@ -90,21 +90,21 @@ export default function HomePage() {
 
         <section
           id="experience"
-          className="scroll-mt-6 border-t border-neutral-200 py-8"
+          className="scroll-mt-6 border-t border-line py-8"
         >
-          <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+          <h2 className="micro">
             Experience
           </h2>
-          <ol className="mt-5 border-l border-neutral-300">
-            {experience.map((job) => (
+          <ol className="mt-5 border-l border-line">
+            {experience.map((job, index) => (
               <li key={`${job.org}-${job.dates}`} className="relative pb-8 pl-5">
                 <span
                   aria-hidden
-                  className="absolute -left-[5px] top-1.5 h-2 w-2 bg-neutral-900"
+                  className={`absolute -left-[5px] top-1.5 h-2 w-2 ${index === 0 ? "bg-emerald" : "bg-muted"}`}
                 />
-                <p className="text-sm text-neutral-600">{job.dates}</p>
+                <p className="font-mono text-[12px] text-muted">{job.dates}</p>
                 <h3 className="font-semibold">{job.role}</h3>
-                <p className="text-neutral-800">
+                <p className="text-ink">
                   {filled(job.companyUrl) ? (
                     <a href={job.companyUrl} target="_blank" rel="noreferrer">
                       {job.org}
@@ -122,14 +122,14 @@ export default function HomePage() {
                   />
                 ) : null}
                 {job.bullets.length > 0 ? (
-                  <ul className="mt-2 list-disc pl-4 text-neutral-800">
+                  <ul className="mt-2 list-disc pl-4 text-ink">
                     {job.bullets.filter(filled).map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
                 ) : null}
                 {job.tech.length > 0 ? (
-                  <p className="mt-2 text-sm text-neutral-600">
+                  <p className="mt-2 text-sm text-muted">
                     {job.tech.filter(filled).join(" · ")}
                   </p>
                 ) : null}
@@ -138,32 +138,32 @@ export default function HomePage() {
           </ol>
         </section>
 
-        <section id="skills" className="scroll-mt-6 border-t border-neutral-200 py-8">
-          <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+        <section id="skills" className="scroll-mt-6 border-t border-line py-8">
+          <h2 className="micro">
             Skills
           </h2>
           <dl className="mt-4">
             {skills.map((row) => (
               <div
                 key={row.label}
-                className="grid grid-cols-1 gap-1 border-b border-neutral-200 py-2 sm:grid-cols-[8rem_1fr] sm:gap-4"
+                className="grid grid-cols-1 gap-1 border-b border-line py-2 sm:grid-cols-[8rem_1fr] sm:gap-4"
               >
-                <dt className="text-sm text-neutral-600">{row.label}</dt>
+                <dt className="font-mono text-[12px] text-muted">{row.label}</dt>
                 <dd>{row.items}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section className="border-t border-neutral-200 py-8">
-          <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+        <section className="border-t border-line py-8">
+          <h2 className="micro">
             Education
           </h2>
           <p className="mt-3">{person.education}</p>
         </section>
 
-        <section className="border-t border-neutral-200 py-8">
-          <h2 className="text-sm font-medium tracking-wide text-neutral-600">
+        <section className="border-t border-line py-8">
+          <h2 className="micro">
             Contact
           </h2>
           <ul className="mt-3 space-y-1">

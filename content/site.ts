@@ -214,6 +214,7 @@ export const skillGroups: {
       { name: "PostgreSQL", icon: "postgres" },
       { name: "Docker", icon: "docker" },
       { name: "GitHub Actions", icon: "actions" },
+      { name: "FastAPI", icon: "python" },
     ],
   },
   {
@@ -222,6 +223,8 @@ export const skillGroups: {
       { name: "LLM APIs", icon: "llm" },
       { name: "Structured tool use", icon: "tool" },
       { name: "RAG", icon: "rag" },
+      { name: "Prompt engineering", icon: "llm" },
+      { name: "AI automation", icon: "llm" },
     ],
   },
 ];
@@ -239,10 +242,10 @@ export const experience: Experience[] = [
       "Agentic systems.",
     ],
     // [Tech stack actually used on this job, e.g. Go, Python]
-    tech: [],
-    companyUrl: "",
+    tech: ["Python", "LLM integration", "RAG systems", "Prompt engineering"],
+    companyUrl: "https://learn2earn.ng/",
     // [Company logo path, e.g. /images/learn2earn.png]
-    logo: "",
+    logo: "/images/learn2earn.png",
   },
   {
     role: "IT operations support",
@@ -278,7 +281,7 @@ export const projects: Project[] = [
     name: "PRSentry",
     subheading: "AI-Powered Pull Request Review Assistant",
     summary:
-      "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request. Team of 3. I built the Go backend and the FastAPI analysis service. Go orchestrates, FastAPI analyzes, Postgres stores history, React reads the rate-limited API, Docker Compose runs the set.",
+      "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request. Team of 3. I built the Go backend and the FastAPI analysis service witht he LLM API integration. Go orchestrates, FastAPI analyzes, Postgres stores history, React reads the rate-limited API, Docker Compose runs the set.",
     outcome:
       "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request.",
     stack: ["Go", "FastAPI", "LLM integration", "PostgreSQL", "React"],
@@ -296,6 +299,14 @@ export const projects: Project[] = [
         alt: "PRSentry review queue with a blocked pull request, a risk score, and a line-level finding",
         caption:
           "Review queue on sample campus pull requests. Verdicts are safe, caution, or block, with the line that triggered the finding.",
+        width: 1264,
+        height: 673,
+        placement: "body",
+      },
+      {
+        src: "/images/prsentry-homepage.png",
+        alt: "PRSentry homepage with a clean, modern design",
+        caption: "The main landing page for the PRSentry application.",
         width: 1264,
         height: 673,
         placement: "hero",

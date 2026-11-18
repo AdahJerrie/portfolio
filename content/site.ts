@@ -211,8 +211,10 @@ export const experience: Experience[] = [
     place: "Lagos",
     dates: "Feb 2026 – present",
     bullets: [
-      "LLM API integration and RAG backends.",
-      // [A metric you can defend: reviews run, latency, or a bug class removed]
+      "Building AI-powered solutions.",
+      "Python programming, LLM integration, prompt engineering, RAG systems.",
+      "Collaborative development.",
+      "Agentic systems.",
     ],
     // [Tech stack actually used on this job, e.g. Go, Python]
     tech: [],
@@ -252,12 +254,12 @@ export const projects: Project[] = [
   {
     slug: "prsentry",
     name: "PRSentry",
-    subheading: "Risk score, merge call, and line-level findings",
+    subheading: "AI-Powered Pull Request Review Assistant",
     summary:
       "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request. Team of 3. I built the Go backend and the FastAPI analysis service. Go orchestrates, FastAPI analyzes, Postgres stores history, React reads the rate-limited API, Docker Compose runs the set.",
     outcome:
       "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request.",
-    stack: ["Go", "FastAPI", "Claude structured tool-use", "PostgreSQL", "React"],
+    stack: ["Go", "FastAPI", "LLM integration", "PostgreSQL", "React"],
     cardStack: [],
     stackNote: "",
     ownership:
@@ -295,7 +297,7 @@ export const projects: Project[] = [
   {
     slug: "shopcast",
     name: "shopCast",
-    subheading: "1–8 week sales forecast from a daily CSV",
+    subheading: "A sales forecast a small shop can actually pay for",
     summary:
       "1–8 week sales forecast from a daily CSV. TabPFN with a 10–90% band, unusual-day flags, a 28-day backtest against a same-as-last-week baseline, and a Gemma agent for plain-English questions and what-ifs. TabPFN runs through the Prior Labs API. The agent uses gemma-4-26b-a4b-it. Solo.",
     outcome:

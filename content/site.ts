@@ -126,7 +126,7 @@ export const hero = {
   bio: [
     { text: "An " },
     { text: "AI software engineer", strong: true },
-    { text: " who builds and analyzes backend systems, with a focus on " },
+    { text: " who builds and analyzes AI systems, with a focus on " },
     { text: "architecture and performance", strong: true },
     {
       text: ". Orchestrating the development, integration, and implementation of ",
@@ -146,7 +146,7 @@ export const navLinks = [
 ];
 
 export const copy = {
-  seoDescription: `${person.name} is an AI software engineer who builds and analyzes backend systems, with a focus on architecture and performance.`,
+  seoDescription: `${person.name} is an AI software engineer who builds and analyzes AI systems, with a focus on architecture and performance.`,
   skip: "Skip to content",
   menuOpen: "Open menu",
   menuClose: "Close menu",

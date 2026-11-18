@@ -46,6 +46,11 @@ export type Project = {
   impact: string;
   /** Specific, or leave blank. */
   next: string;
+  /** Case-page heading. When set, the case page uses `story` instead of `outcome`. */
+  storyTitle?: string;
+  story?: string[];
+  /** YouTube URL of the app in use. Empty hides the player. */
+  video?: string;
   images: ProjectImage[];
   whatItDoes: string[];
   howItsBuilt: string;
@@ -57,7 +62,7 @@ export type TextRun = {
   strong?: boolean;
 };
 
-export type SocialIconName = "github" | "linkedin" | "x" | "medium" | "leetcode";
+export type SocialIconName = "github" | "linkedin" | "youtube" | "x" | "medium" | "leetcode";
 
 export type SkillIconName =
   | "go"
@@ -73,6 +78,22 @@ export type SkillIconName =
 
 export function filled(value: string): boolean {
   return value.trim().length > 0;
+}
+
+export function youtubeId(url: string): string {
+  if (!filled(url)) return "";
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "youtu.be") return parsed.pathname.replace(/^\//, "");
+    const watch = parsed.searchParams.get("v");
+    if (watch) return watch;
+    const parts = parsed.pathname.split("/").filter(Boolean);
+    const embed = parts.indexOf("embed");
+    if (embed >= 0 && parts[embed + 1]) return parts[embed + 1];
+  } catch {
+    return "";
+  }
+  return "";
 }
 
 export const person = {
@@ -163,6 +184,7 @@ export const copy = {
 export const socials: { label: string; href: string; icon: SocialIconName }[] = [
   { label: "GitHub", href: person.github, icon: "github" },
   { label: "LinkedIn", href: person.linkedin, icon: "linkedin" },
+  { label: "YouTube", href: "https://youtu.be/JQ3YhtBR5t4", icon: "youtube" },
   // [X / Twitter URL]
   { label: "X", href: "", icon: "x" },
   // [Medium or Hashnode URL]
@@ -301,7 +323,13 @@ export const projects: Project[] = [
     summary:
       "1–8 week sales forecast from a daily CSV. TabPFN with a 10–90% band, unusual-day flags, a 28-day backtest against a same-as-last-week baseline, and a Gemma agent for plain-English questions and what-ifs. TabPFN runs through the Prior Labs API. The agent uses gemma-4-26b-a4b-it. Solo.",
     outcome:
-      "1–8 week sales forecast from a daily CSV. TabPFN with a 10–90% band, unusual-day flags, a 28-day backtest against a same-as-last-week baseline, and a Gemma agent for plain-English questions and what-ifs.",
+      "The shop owner already knows Saturday is busy. What they cannot price is how much busier, or what happens if they run a Friday promo, or whether last month's slow Wednesday was just Wednesday.",
+    storyTitle: "What I built",
+    story: [
+      "The shop owner already knows Saturday is busy. What they cannot price is how much busier, or what happens if they run a Friday promo, or whether last month's \"slow Wednesday\" was just Wednesday.",
+      "Inventory comes in as a CSV file. shopCast uses the performance metrics to make informed sales predictions for the coming weeks using the TabPFN API.",
+    ],
+    video: "https://youtu.be/JQ3YhtBR5t4",
     stack: ["TabPFN", "Gemma", "Streamlit"],
     cardStack: ["TabPFN", "Gemma"],
     stackNote:

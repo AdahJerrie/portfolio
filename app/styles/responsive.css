@@ -1,0 +1,234 @@
+/* Responsive overrides. Desktop values live in variables.css and site.css. */
+
+@media (max-width: 1024px) {
+  :root {
+    --size-h1: 48px;
+    --page-pad: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --size-project-title: 24px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-panel {
+    display: block;
+    position: fixed;
+    top: var(--nav-h);
+    right: 0;
+    z-index: 40;
+    width: min(80vw, 420px);
+    height: calc(100vh - var(--nav-h));
+    padding: 12px 22px 32px;
+    background: var(--bg);
+    transform: translateX(100%);
+    transition: transform 0.45s ease;
+    overflow-y: auto;
+  }
+
+  .nav-panel.is-open {
+    transform: translateX(0);
+  }
+
+  .nav-panel a {
+    display: block;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-grid {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .hero-copy {
+    flex-basis: auto;
+    max-width: 640px;
+  }
+
+  .hero-bio {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-aside,
+  .portrait-row {
+    justify-content: center;
+  }
+
+  .timeline::before {
+    left: 22px;
+    transform: none;
+  }
+
+  .item,
+  .item.right {
+    width: 100%;
+    align-self: stretch;
+    padding-left: 72px;
+  }
+
+  .item.left .badge,
+  .item.right .badge {
+    left: 22px;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .item.left .card,
+  .item.right .card {
+    margin-left: 0;
+    max-width: none;
+  }
+
+  .item.left .card::after,
+  .item.right .card::after {
+    left: -11px;
+    right: auto;
+    border-width: 10px 12px 10px 0;
+    border-style: solid;
+    border-color: transparent var(--card) transparent transparent;
+  }
+
+  .project-row,
+  .project-row.is-flip {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .project-copy,
+  .project-media-col {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .to-top {
+    right: 15px;
+  }
+}
+
+@media (max-width: 550px) {
+  :root {
+    --size-h1: 34px;
+    --size-hero-intro: 20px;
+    --size-logo: 26px;
+    --size-sub: 16px;
+    --page-pad: 20px;
+    --portrait: 150px;
+    --card-radius: 16px;
+    --card-pad: 16px;
+    --tile: 60px;
+    --size-project-title: 22px;
+  }
+
+  .nav-panel {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 100vh;
+    padding: calc(var(--nav-h) + 12px) 22px 32px;
+  }
+
+  .hero {
+    padding-bottom: 48px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .skill-tile svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .skill-grid li {
+    width: 76px;
+  }
+
+  .contact {
+    min-height: 0;
+  }
+
+  .cursor-dot,
+  .cursor-halo {
+    display: none !important;
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: auto !important;
+  }
+}
+
+@media (pointer: fine) and (min-width: 551px) {
+  .cursor-dot,
+  .cursor-halo {
+    display: block;
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal[data-reveal="up"],
+  .reveal[data-reveal="right"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .preloader {
+    display: none !important;
+  }
+
+  .btn,
+  .card,
+  .project-media img,
+  .skill-tile,
+  .nav-panel,
+  .to-top {
+    transition: none;
+  }
+
+  .btn:hover,
+  .card:hover,
+  .to-top:hover,
+  .skill-grid li:hover .skill-tile,
+  .project-media:hover img {
+    transform: none;
+  }
+}

@@ -1,3 +1,10 @@
+/**
+ * All visible copy lives in this file.
+ * Portrait: drop a photo at public/images/profile.jpg, then set person.headshot
+ * to person.profileImagePath ("/images/profile.jpg").
+ * Fonts and colors: app/styles/variables.css. Breakpoints: app/styles/responsive.css.
+ */
+
 export type Experience = {
   role: string;
   org: string;
@@ -13,6 +20,8 @@ export type ProjectImage = {
   src: string;
   alt: string;
   caption: string;
+  width?: number;
+  height?: number;
   /** hero sits under the title block. body sits under "What it does". */
   placement: "hero" | "body";
 };
@@ -20,6 +29,10 @@ export type ProjectImage = {
 export type Project = {
   slug: string;
   name: string;
+  /** One line under the project title on the home page. */
+  subheading: string;
+  /** Two or three sentences for the home page row. */
+  summary: string;
   outcome: string;
   /** Project page. Home uses cardStack when that list is non-empty. */
   stack: string[];
@@ -39,6 +52,25 @@ export type Project = {
   howItsTested: string;
 };
 
+export type TextRun = {
+  text: string;
+  strong?: boolean;
+};
+
+export type SocialIconName = "github" | "linkedin" | "x" | "medium" | "leetcode";
+
+export type SkillIconName =
+  | "go"
+  | "python"
+  | "rest"
+  | "webhooks"
+  | "postgres"
+  | "docker"
+  | "actions"
+  | "llm"
+  | "tool"
+  | "rag";
+
 export function filled(value: string): boolean {
   return value.trim().length > 0;
 }
@@ -57,27 +89,119 @@ export const person = {
   github: "https://github.com/AdahJerrie",
   linkedin: "https://www.linkedin.com/in/jeremiah-adah-74a03a24a",
   resumeHref: "/jeremiah-adah.pdf",
-  // Place the file at public/headshot.jpg, then set this to "/headshot.jpg".
+  /**
+   * Portrait file path. The hero uses `headshot` only when it is non-empty,
+   * so a missing file does not 404. After adding the photo:
+   *   headshot: "/images/profile.jpg"
+   */
+  profileImagePath: "/images/profile.jpg",
   headshot: "",
   education:
     "B.Eng Electrical and Electronics, Federal University of Agriculture, Makurdi, 2025.",
 };
 
-/** Hidden until a real URL is set. */
-export const extraProfiles: { label: string; href: string }[] = [
-  // X/Twitter URL
-  { label: "X", href: "" },
-  // LeetCode, a second site, or similar
-  { label: "Other", href: "" },
+export const hero = {
+  lines: ["Hello,", `I'm ${person.name}`],
+  bio: [
+    { text: "An " },
+    { text: "AI Software Engineer", strong: true },
+    { text: " looking for a role building " },
+    { text: "LLM integration", strong: true },
+    { text: " inside production backends. I ship " },
+    { text: "Go", strong: true },
+    { text: " and " },
+    { text: "Python", strong: true },
+    { text: " services that sit in front of models." },
+  ] satisfies TextRun[],
+  resumeLabel: "Resume",
+  hireLabel: "Hire me",
+};
+
+export const navLinks = [
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experiences", href: "#experience" },
+  { label: "Contact", href: "#contact" },
 ];
 
-export const skills: { label: string; items: string }[] = [
-  { label: "Languages", items: "Go, Python" },
+export const copy = {
+  seoDescription: `${person.name} is an ${person.role} who ships Go and Python services for LLM integration inside production backends.`,
+  skip: "Skip to content",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  portraitAlt: "portrait goes here",
+  preloader: "Hello",
+  experienceTitle: "Work Experience",
+  experienceSubtitle: "What I've done so far",
+  currentRole: "Current role",
+  techStackLabel: "Tech Stack:",
+  projectsTitle: "Projects",
+  projectsSubtitle: "My Work .",
+  viewProject: "View project",
+  live: "Live",
+  repo: "Repository",
+  imagePlaceholder: "Screenshot goes here",
+  skillsTitle: "Skills",
+  skillsSubtitle: "Languages, backends, and models",
+  contactTitle: "Contact",
+  contactSubtitle: "Email or phone",
+  phoneLabel: "Phone",
+  emailCta: "Email me",
+  educationLabel: "Education",
+  copyright: `© ${new Date().getFullYear()} ${person.name}`,
+  backToTop: "Back to top",
+  backToProjects: "All projects",
+  previous: "Previous project",
+  next: "Next project",
+  minorTitle: "More work",
+  whatItDoes: "What it does",
+  howItsBuilt: "How it's built",
+  howItsTested: "How it's tested",
+};
+
+/** Shown only when href is non-empty. Fill a href to add the icon. */
+export const socials: { label: string; href: string; icon: SocialIconName }[] = [
+  { label: "GitHub", href: person.github, icon: "github" },
+  { label: "LinkedIn", href: person.linkedin, icon: "linkedin" },
+  // [X / Twitter URL]
+  { label: "X", href: "", icon: "x" },
+  // [Medium or Hashnode URL]
+  { label: "Medium", href: "", icon: "medium" },
+  // [LeetCode or HackerRank URL]
+  { label: "LeetCode", href: "", icon: "leetcode" },
+];
+
+export const visibleSocials = socials.filter((item) => filled(item.href));
+
+export const skillGroups: {
+  label: string;
+  items: { name: string; icon: SkillIconName }[];
+}[] = [
+  {
+    label: "Languages",
+    items: [
+      { name: "Go", icon: "go" },
+      { name: "Python", icon: "python" },
+    ],
+  },
   {
     label: "Backend",
-    items: "REST, webhooks, PostgreSQL, Docker, GitHub Actions",
+    items: [
+      { name: "REST", icon: "rest" },
+      { name: "Webhooks", icon: "webhooks" },
+      { name: "PostgreSQL", icon: "postgres" },
+      { name: "Docker", icon: "docker" },
+      { name: "GitHub Actions", icon: "actions" },
+    ],
   },
-  { label: "AI", items: "LLM APIs, structured tool use, RAG" },
+  {
+    label: "AI",
+    items: [
+      { name: "LLM APIs", icon: "llm" },
+      { name: "Structured tool use", icon: "tool" },
+      { name: "RAG", icon: "rag" },
+    ],
+  },
 ];
 
 export const experience: Experience[] = [
@@ -88,12 +212,12 @@ export const experience: Experience[] = [
     dates: "Feb 2026 – present",
     bullets: [
       "LLM API integration and RAG backends.",
-      // Name the system and what it did.
-      // One number you can defend: reviews run, latency, or a bug class removed.
+      // [A metric you can defend: reviews run, latency, or a bug class removed]
     ],
-    // Stack actually used on this job.
+    // [Tech stack actually used on this job, e.g. Go, Python]
     tech: [],
     companyUrl: "",
+    // [Company logo path, e.g. /images/learn2earn.png]
     logo: "",
   },
   {
@@ -128,6 +252,9 @@ export const projects: Project[] = [
   {
     slug: "prsentry",
     name: "PRSentry",
+    subheading: "Risk score, merge call, and line-level findings",
+    summary:
+      "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request. Team of 3. I built the Go backend and the FastAPI analysis service. Go orchestrates, FastAPI analyzes, Postgres stores history, React reads the rate-limited API, Docker Compose runs the set.",
     outcome:
       "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request.",
     stack: ["Go", "FastAPI", "Claude structured tool-use", "PostgreSQL", "React"],
@@ -145,6 +272,8 @@ export const projects: Project[] = [
         alt: "PRSentry review queue with a blocked pull request, a risk score, and a line-level finding",
         caption:
           "Review queue on sample campus pull requests. Verdicts are safe, caution, or block, with the line that triggered the finding.",
+        width: 1264,
+        height: 673,
         placement: "hero",
       },
     ],
@@ -166,6 +295,9 @@ export const projects: Project[] = [
   {
     slug: "shopcast",
     name: "shopCast",
+    subheading: "1–8 week sales forecast from a daily CSV",
+    summary:
+      "1–8 week sales forecast from a daily CSV. TabPFN with a 10–90% band, unusual-day flags, a 28-day backtest against a same-as-last-week baseline, and a Gemma agent for plain-English questions and what-ifs. TabPFN runs through the Prior Labs API. The agent uses gemma-4-26b-a4b-it. Solo.",
     outcome:
       "1–8 week sales forecast from a daily CSV. TabPFN with a 10–90% band, unusual-day flags, a 28-day backtest against a same-as-last-week baseline, and a Gemma agent for plain-English questions and what-ifs.",
     stack: ["TabPFN", "Gemma", "Streamlit"],
@@ -183,6 +315,8 @@ export const projects: Project[] = [
         alt: "shopCast forecast chart for sample bakery data, actual sales against the forecast",
         caption:
           "Sample bakery data, 28-day forecast against actual sales. Backtest error versus a same-as-last-week baseline.",
+        width: 757,
+        height: 397,
         placement: "hero",
       },
       {
@@ -190,6 +324,8 @@ export const projects: Project[] = [
         alt: "shopCast table of unusual sales days marked as spikes or drops",
         caption:
           "Unusual days on the same sample: each row is a spike or a drop against the model’s expectation.",
+        width: 757,
+        height: 397,
         placement: "body",
       },
     ],
@@ -206,6 +342,9 @@ export const projects: Project[] = [
   {
     slug: "llm-cli",
     name: "LLM CLI Chat",
+    subheading: "Non-streaming Go CLI over an HTTP LLM client",
+    summary:
+      "Non-streaming Go CLI over an HTTP LLM client: config, model and base-URL selection, API-key handling, timeouts, and a mock server. The mock server stands in when no live model is available. Solo.",
     outcome:
       "Non-streaming Go CLI over an HTTP LLM client: config, model and base-URL selection, API-key handling, timeouts, and a mock server.",
     stack: ["Go"],
@@ -229,6 +368,19 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Smaller pieces that are not in the main project rows.
+ * Leave this empty to skip the carousel. Do not invent entries.
+ */
+export const minorProjects: Project[] = [];
+
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+export function heroImage(project: Project): ProjectImage | undefined {
+  return (
+    project.images.find((image) => image.placement === "hero") ??
+    project.images[0]
+  );
 }

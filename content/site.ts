@@ -104,14 +104,14 @@ export const hero = {
   lines: ["Hello,", `I'm ${person.name}`],
   bio: [
     { text: "An " },
-    { text: "AI Software Engineer", strong: true },
-    { text: " looking for a role building " },
-    { text: "LLM integration", strong: true },
-    { text: " inside production backends. I ship " },
-    { text: "Go", strong: true },
-    { text: " and " },
-    { text: "Python", strong: true },
-    { text: " services that sit in front of models." },
+    { text: "AI software engineer", strong: true },
+    { text: " who builds and analyzes backend systems, with a focus on " },
+    { text: "architecture and performance", strong: true },
+    {
+      text: ". Orchestrating the development, integration, and implementation of ",
+    },
+    { text: "AI-powered systems", strong: true },
+    { text: "." },
   ] satisfies TextRun[],
   resumeLabel: "Resume",
   hireLabel: "Hire me",
@@ -125,7 +125,7 @@ export const navLinks = [
 ];
 
 export const copy = {
-  seoDescription: `${person.name} is an ${person.role} who ships Go and Python services for LLM integration inside production backends.`,
+  seoDescription: `${person.name} is an AI software engineer who builds and analyzes backend systems, with a focus on architecture and performance.`,
   skip: "Skip to content",
   menuOpen: "Open menu",
   menuClose: "Close menu",

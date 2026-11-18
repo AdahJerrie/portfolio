@@ -1,0 +1,63 @@
+/*
+  Edit this file to restyle the site.
+
+  Fonts — these variables swap typefaces:
+    --font-display   section headings and the hero intro (Cormorant Garamond, then Playfair Display)
+    --font-ui        navigation, buttons, cards, and body copy (Poppins)
+    --font-logo      the script wordmark in the navbar (Pinyon Script)
+
+  Colors — these variables recolor the site:
+    --bg --cream --card --ink --ink-on-dark --accent --halo --cta --muted --muted-ink --line
+
+  Type sizes are the variables under "Type". Breakpoint overrides live in responsive.css.
+*/
+
+:root {
+  /* Colors */
+  --bg: #272727;
+  --cream: #ece7e1;
+  --card: #ece7e1;
+  --ink: rgba(0, 0, 0, 0.85);
+  --ink-on-dark: #ece7e1;
+  --accent: #ff5f3d;
+  --halo: rgba(255, 95, 61, 0.2);
+  --cta: #ffe5ad;
+  --muted: rgba(236, 231, 225, 0.55);
+  --muted-ink: rgba(0, 0, 0, 0.55);
+  --line: rgba(236, 231, 225, 0.18);
+  --white: #ffffff;
+  --badge: #1c1c1c;
+
+  /*
+    Loaded from Google Fonts in app/layout.tsx (font-display: swap).
+    Playfair Display is only the fallback if Cormorant Garamond does not load.
+  */
+  --font-display: "Cormorant Garamond", "Playfair Display", "Times New Roman", serif;
+  --font-ui: "Poppins", "Segoe UI", sans-serif;
+  --font-logo: "Pinyon Script", cursive;
+
+  /* Type */
+  --size-h1: clamp(32px, 6vw, 60px);
+  --size-hero-intro: 25px;
+  --size-hero-bio: 20px;
+  --leading-hero-bio: 31px;
+  --size-title: 17px;
+  --size-project-title: 32px;
+  --size-body: 15px;
+  --leading-body: 22px;
+  --size-nav: 16px;
+  --size-logo: 32px;
+  --size-sub: 18px;
+  --tracking-h1: 2px;
+  --tracking-intro: 3px;
+  --leading-h1: 1.15;
+
+  /* Space */
+  --page-pad: 74px;
+  --nav-h: 80px;
+  --card-radius: 22px;
+  --card-pad: 28px;
+  --btn-radius: 2px;
+  --portrait: 200px;
+  --tile: 80px;
+}

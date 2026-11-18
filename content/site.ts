@@ -381,30 +381,110 @@ export const projects: Project[] = [
     howItsTested: "",
   },
   {
-    slug: "llm-cli",
-    name: "LLM CLI Chat",
-    subheading: "Non-streaming Go CLI over an HTTP LLM client",
+    slug: "touch-grass-fc",
+    name: "Touch Grass FC",
+    subheading: "Fair teams from a messy football group chat",
     summary:
-      "Non-streaming Go CLI over an HTTP LLM client: config, model and base-URL selection, API-key handling, timeouts, and a mock server. The mock server stands in when no live model is available. Solo.",
+      "Paste the group chat. Gemma, running locally through Ollama, sorts who is in, out, or maybe, including guests. Python then builds balanced sides from ratings of 1 to 5. Solo.",
     outcome:
-      "Non-streaming Go CLI over an HTTP LLM client: config, model and base-URL selection, API-key handling, timeouts, and a mock server.",
-    stack: ["Go"],
-    cardStack: [],
-    stackNote: "",
+      "Paste the group chat. A local model sorts who is in, out, or maybe, and Python deals balanced teams.",
+    storyTitle: "What I built",
+    story: [
+      "Someone has to scroll the group chat, decide whether \"maybe\" means yes, and split the strong players. Touch Grass FC reads the chat as it is and sorts everyone into in, out, or maybe, including guests.",
+      "You pick 2 to 6 teams. The model does not pick the sides. Python deals players from strongest to weakest onto the team that is currently the weakest, using ratings from 1 to 5.",
+    ],
+    stack: ["Python", "Gemma", "Ollama", "Streamlit"],
+    cardStack: ["Python", "Gemma", "Streamlit"],
+    stackNote:
+      "Gemma 4 E2B runs on the laptop through Ollama. After the model download, the app needs no internet.",
     ownership: "Solo.",
-    repo: "https://github.com/AdahJerrie/cli-llm-chat",
+    repo: "https://github.com/AdahJerrie/touch-grass-fc",
     demo: "",
     impact: "",
     next: "",
-    images: [],
-    whatItDoes: [
-      "HTTP client.",
-      "Configuration loading.",
-      "Model and base-URL selection.",
-      "API-key handling and context timeouts.",
-      "Mock server when no live model is available.",
+    images: [
+      {
+        src: "/images/touch-grass-home.png",
+        alt: "Touch Grass FC home screen: paste a group chat, add ratings, and choose how many teams",
+        caption:
+          "Paste the chat as it is. Ratings are optional, from 1 to 5. Nothing is uploaded.",
+        width: 1400,
+        height: 958,
+        placement: "hero",
+      },
+      {
+        src: "/images/touch-grass-teams.png",
+        alt: "Four balanced Touch Grass FC teams with matching strength totals",
+        caption:
+          "Four sides from one chat. Strength lands at 13, 13, 11, and 11. Maybes stay in reserve.",
+        width: 1455,
+        height: 953,
+        placement: "body",
+      },
     ],
-    howItsBuilt: "",
+    whatItDoes: [
+      "Paste the group chat, messy lines included.",
+      "Gemma on Ollama sorts each person into in, out, or maybe, and lists guests as their own players.",
+      "Choose 2 to 6 teams.",
+      "Python builds the sides. The strongest remaining player goes to the weakest team.",
+      "Ratings run from 1 to 5. Players without a rating still get a place.",
+    ],
+    howItsBuilt:
+      "rsvp.py asks the local model to read the chat. teams.py does the balancing. Streamlit is the page: a chat box, a ratings box, a team-count slider, and a coloured kit card for each side.",
+    howItsTested:
+      "Checked on a 20-person chat written with traps: two guests, people who change their mind, and lines that are not RSVPs.",
+  },
+  {
+    slug: "safebite",
+    name: "SafeBite AI",
+    subheading: "An allergy-aware planner that checks the pantry first",
+    summary:
+      "Pick the allergens and what is in the kitchen. A Mastra agent screens every ingredient with a tool call, then Gemini writes a recipe inside those limits. Solo.",
+    outcome:
+      "The agent checks the pantry against the allergies before it writes the recipe.",
+    storyTitle: "What I built",
+    story: [
+      "A friend plans meals around allergies, and a normal recipe box will still suggest something unsafe. SafeBite does not trust one prompt. The agent checks the pantry against the restrictions before it writes the recipe.",
+      "You set the allergens, list what you have, and cap the prep time. The page shows a step-by-step recipe, the ingredients that passed, and a disclaimer.",
+    ],
+    stack: ["Mastra", "Gemini", "Next.js"],
+    cardStack: ["Mastra", "Gemini"],
+    stackNote:
+      "Mastra binds allergenCheckerTool to the agent. Gemini writes the recipe only after that check.",
+    ownership: "Solo.",
+    repo: "https://github.com/AdahJerrie/safebite-agent",
+    demo: "https://safebite-agent.onrender.com/",
+    impact: "",
+    next: "",
+    images: [
+      {
+        src: "/images/safebite-dashboard.png",
+        alt: "SafeBite dashboard with allergen toggles, pantry items, and a prep-time limit",
+        caption:
+          "Restrictions, pantry, and a prep-time cap. The agent is marked active before it writes anything.",
+        width: 1836,
+        height: 961,
+        placement: "hero",
+      },
+      {
+        src: "/images/safebite-recipe.png",
+        alt: "SafeBite recipe that lists screened ingredients and timed steps",
+        caption:
+          "The recipe names the allergens it screened for, then the ingredients and the steps.",
+        width: 1836,
+        height: 961,
+        placement: "body",
+      },
+    ],
+    whatItDoes: [
+      "Toggle allergens: peanuts, tree nuts, dairy, eggs, soy, gluten, shellfish, and fish.",
+      "Enter the pantry and a maximum prep time.",
+      "allergenCheckerTool inspects every ingredient before the recipe is written.",
+      "The page shows the agent status while the check runs.",
+      "The result is a step-by-step recipe, a safe ingredient list, and a disclaimer.",
+    ],
+    howItsBuilt:
+      "Mastra runs the agent and the tool. Gemini writes the recipe. Next.js and Tailwind are the page. Render hosts it.",
     howItsTested: "",
   },
 ];

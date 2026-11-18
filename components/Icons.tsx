@@ -65,6 +65,15 @@ export function SocialIcon({ name }: { name: SocialIconName }) {
           />
         </Svg>
       );
+    case "youtube":
+      return (
+        <Svg>
+          <path
+            fill="currentColor"
+            d="M22 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 9 2 12.2 2 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6ZM10.2 15.4V9l5.2 3.2-5.2 3.2Z"
+          />
+        </Svg>
+      );
     case "x":
       return (
         <Svg>

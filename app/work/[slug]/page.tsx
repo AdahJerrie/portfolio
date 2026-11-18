@@ -7,6 +7,7 @@ import {
   filled,
   projectBySlug,
   projects,
+  youtubeId,
   type Project,
 } from "@/content/site";
 
@@ -24,7 +25,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) return {};
-  return { title: project.name, description: project.outcome };
+  const description = project.story?.find(filled) ?? project.outcome;
+  return { title: project.name, description };
 }
 
 function Figure({ image }: { image: Project["images"][number] }) {
@@ -65,7 +67,29 @@ export default async function ProjectPage({
           {copy.backToProjects}
         </a>
         <h1 className="case-title">{project.name}</h1>
-        <p className="case-lede">{project.outcome}</p>
+        {project.story && project.story.filter(filled).length > 0 ? (
+          <section className="case-block">
+            {filled(project.storyTitle ?? "") ? <h2>{project.storyTitle}</h2> : null}
+            {project.story.filter(filled).map((paragraph) => (
+              <p className="case-lede" key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </section>
+        ) : (
+          <p className="case-lede">{project.outcome}</p>
+        )}
+        {youtubeId(project.video ?? "") ? (
+          <div className="case-video">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId(project.video ?? "")}`}
+              title={`${project.name} in use`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        ) : null}
         {project.stack.length > 0 ? (
           <ul className="tags">
             {project.stack.filter(filled).map((tag) => (

@@ -116,7 +116,7 @@ export const person = {
    *   headshot: "/images/profile.jpg"
    */
   profileImagePath: "/images/profile.jpg",
-  headshot: "",
+  headshot: "/images/headshot.jpg",
   education:
     "B.Eng Electrical and Electronics, Federal University of Agriculture, Makurdi, 2025.",
 };

@@ -115,8 +115,8 @@ export const person = {
    * so a missing file does not 404. After adding the photo:
    *   headshot: "/images/profile.jpg"
    */
-  profileImagePath: "/images/profile.jpg",
-  headshot: "/images/headshot.jpg",
+  profileImagePath: "/images/profile.JPG",
+  headshot: "/images/profile.JPG",
   education:
     "B.Eng Electrical and Electronics, Federal University of Agriculture, Makurdi, 2025.",
 };

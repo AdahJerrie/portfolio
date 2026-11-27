@@ -108,7 +108,7 @@ export const person = {
   whatsappDisplay: "+234 8100 690 080",
   whatsappHref: "https://wa.me/2348100690080",
   github: "https://github.com/AdahJerrie",
-  linkedin: "https://www.linkedin.com/in/jeremiah-adah-74a03a24a",
+  linkedin: "www.linkedin.com/in/jeremiahadah",
   resumeHref: "/jeremiah-adah.pdf",
   /**
    * Portrait file path. The hero uses `headshot` only when it is non-empty,

@@ -445,8 +445,8 @@ export const projects: Project[] = [
         alt: "health companion dashboard before consultation",
         caption:
           "Health Companion dashboard before consultation.",
-        width: 757,
-        height: 397,
+        width: 1264,
+        height: 673,
         placement: "hero",
       },
       {
@@ -454,8 +454,8 @@ export const projects: Project[] = [
         alt: "health companion consultation view with symptoms, age, and medical history",
         caption:
           "Health Companion consultation view with symptoms, age, and medical history.",
-        width: 757,
-        height: 397,
+        width: 1264,
+        height: 673,
         placement: "body",
       },
       {
@@ -463,8 +463,8 @@ export const projects: Project[] = [
         alt: "health companion consultation result view",
         caption:
           "Health Companion consultation result view with advice, warnings, relief options, and confidence score.",
-        width: 757,
-        height: 397,
+        width: 1264,
+        height: 673,
         placement: "body",
       },
     ],

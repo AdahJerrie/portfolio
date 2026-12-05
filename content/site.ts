@@ -407,6 +407,81 @@ export const projects: Project[] = [
     howItsBuilt: "",
     howItsTested: "",
   },
+  {
+    slug: "health-companion",
+    name: "Health Companion",
+    subheading: "Rule-based symptom consultation and wellness tracking",
+    summary:
+      "A full-stack consultation prototype where users enter symptoms, age, and medical history to get context-aware guidance, warnings, and relief options. Its deterministic engine currently covers headache, fever, and cough, and keeps consultation history in memory. Experimental and not for diagnosis or real patient care.",
+    outcome:
+      "Health Companion demonstrates a guided consultation flow: users submit symptoms and context, then receive structured advice, warnings, relief options, and a confidence score. It is an experimental, rule-based prototype, not a medical diagnostic system or substitute for professional medical advice.",
+    storyTitle: "Project overview",
+    story: [
+      "Health Companion is a full-stack web application for symptom consultations and wellness tracking. Users enter one or more symptoms, age, and medical history; the app returns structured advice, context-aware warnings, suggested relief options, a confidence score, and a consultation ID.",
+      "The backend uses a deterministic knowledge base for headache, fever, and cough, with a generic safety response for unmatched symptoms. It adds warnings for users over 65, diabetes with fever, and asthma with cough. Consultation results and history are held in memory and are lost when the server restarts.",
+      "This is an experimental educational MVP, not a medical diagnostic system. It has not been presented as clinically validated or production-ready for real patient data.",
+    ],
+    stack: [
+      "JavaScript",
+      "React 19",
+      "Vite 7",
+      "Tailwind CSS",
+      "React Router",
+      "Framer Motion",
+      "Node.js",
+      "Express 5",
+    ],
+    cardStack: ["React", "Express", "Rule-based engine", "Node.js"],
+    stackNote:
+      "The frontend and backend are separate apps. The Express JSON REST API defaults to port 5000; consultation sessions are stored in memory rather than a database.",
+    ownership: "",
+    repo: "https://github.com/AdahJerrie/Health-Companion",
+    demo: "https://health-companion-smoky.vercel.app/",
+    impact: "",
+    next: "",
+    images: [
+      {
+        src: "/images/health-companion-dashboard.png",
+        alt: "health companion dashboard before consultation",
+        caption:
+          "Health Companion dashboard before consultation.",
+        width: 757,
+        height: 397,
+        placement: "hero",
+      },
+      {
+        src: "/images/health-companion-consultation.png",
+        alt: "health companion consultation view with symptoms, age, and medical history",
+        caption:
+          "Health Companion consultation view with symptoms, age, and medical history.",
+        width: 757,
+        height: 397,
+        placement: "body",
+      },
+      {
+        src: "/images/health-companion-result.png",
+        alt: "health companion consultation result view",
+        caption:
+          "Health Companion consultation result view with advice, warnings, relief options, and confidence score.",
+        width: 757,
+        height: 397,
+        placement: "body",
+      },
+    ],
+    whatItDoes: [
+      "Accepts one or more comma-separated symptoms, age, and medical history.",
+      "Matches headache, fever, and cough against a structured knowledge base; unmatched symptoms receive generic safety guidance.",
+      "Applies additional warnings for age over 65, diabetes with fever, and asthma with cough.",
+      "Returns advice, warnings, relief options, a confidence score, and a session ID.",
+      "Provides consultation results and history endpoints, including clearing stored history; the backend also supports adding a selected relief option to a session.",
+      "Stores consultation sessions and results in process memory, so they do not persist across backend restarts.",
+      "Is an educational prototype only, not medical advice, diagnosis, or treatment.",
+    ],
+    howItsBuilt:
+      "The React/Vite frontend uses React Router, Tailwind CSS, and Framer Motion. A separate Node.js/Express backend exposes JSON REST endpoints and applies deterministic rules from a small symptom knowledge base. It uses in-memory arrays rather than persistent storage; the project does not use an LLM for its current health guidance.",
+    howItsTested:
+      "The README documents manual curl checks for the consultation API and an npm run lint command for the frontend. The repository does not include an automated test suite.",
+  },
 ];
 
 /**

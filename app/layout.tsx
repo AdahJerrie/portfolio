@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { CustomCursor } from "@/components/CustomCursor";
-import { Preloader } from "@/components/Preloader";
 import { copy, person } from "@/content/site";
 import "./globals.css";
 
@@ -31,7 +30,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link href={fontHref} rel="stylesheet" />
       </head>
       <body>
-        <Preloader />
         <CustomCursor />
         {children}
       </body>

@@ -108,8 +108,11 @@ export const person = {
   whatsappDisplay: "+234 8100 690 080",
   whatsappHref: "https://wa.me/2348100690080",
   github: "https://github.com/AdahJerrie",
+  x: "https://x.com/adah_jerry",
   linkedin: "https://linkedin.com/in/jeremiahadah/",
-  resumeHref: "/jeremiah-adah.pdf",
+  resumeHref: "/Jeremiah Adah — CV (AI Engineering).pdf",
+  dev: "https://dev.to/adahjerrie",
+  
   /**
    * Portrait file path. The hero uses `headshot` only when it is non-empty,
    * so a missing file does not 404. After adding the photo:
@@ -126,16 +129,32 @@ export const hero = {
   bio: [
     { text: "An " },
     { text: "AI software engineer", strong: true },
-    { text: " who builds and analyzes AI systems, with a focus on " },
-    { text: "architecture and performance", strong: true },
+    { text: " focused on backend development and " },
+    { text: "LLM-powered applications", strong: true },
+    { text: ". I work primarily with " },
+    { text: "Go and Python", strong: true },
     {
-      text: ". Orchestrating the development, integration, and implementation of ",
+      text: ", building REST APIs, integrating LLMs, and developing maintainable backend systems. I enjoy solving problems involving ",
     },
-    { text: "AI-powered systems", strong: true },
-    { text: "." },
+    {
+      text: "system architecture, API design, AI integration, and software reliability",
+      strong: true,
+    },
+    { text: ". My approach emphasizes " },
+    {
+      text: "testing, code quality, and contract-first collaboration",
+      strong: true,
+    },
+    {
+      text: ", along with understanding the engineering decisions behind the systems I build. Currently, I'm a Trainee AI Engineer at ",
+    },
+    { text: "Learn2Earn NG", strong: true },
+    {
+      text: ", where I build AI-powered applications, integrate LLM APIs, and develop and test backend software.",
+    },
   ] satisfies TextRun[],
   resumeLabel: "Resume",
-  hireLabel: "Hire me",
+  hireLabel: "Bring me on board",
 };
 
 export const navLinks = [
@@ -186,11 +205,12 @@ export const socials: { label: string; href: string; icon: SocialIconName }[] = 
   { label: "LinkedIn", href: person.linkedin, icon: "linkedin" },
   { label: "YouTube", href: "https://youtu.be/JQ3YhtBR5t4", icon: "youtube" },
   // [X / Twitter URL]
-  { label: "X", href: "", icon: "x" },
+  { label: "X", href: person.x, icon: "x" },
   // [Medium or Hashnode URL]
   { label: "Medium", href: "", icon: "medium" },
   // [LeetCode or HackerRank URL]
   { label: "LeetCode", href: "", icon: "leetcode" },
+  {label: "Dev.to", href: person.dev, icon: "medium"}
 ];
 
 export const visibleSocials = socials.filter((item) => filled(item.href));

@@ -301,9 +301,13 @@ export const projects: Project[] = [
     name: "PRSentry",
     subheading: "AI-Powered Pull Request Review Assistant",
     summary:
-      "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request. Team of 3. I built the Go backend and the FastAPI analysis service witht he LLM API integration. Go orchestrates, FastAPI analyzes, Postgres stores history, React reads the rate-limited API, Docker Compose runs the set.",
+      "PRSentry is an AI-powered pull request review assistant that provides a risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request. It is designed to help developers make informed decisions about merging code changes.",
     outcome:
       "Risk score, merge call (safe / caution / block), and line-level findings posted back to the pull request.",
+    storyTitle: "What I built",
+    story: [
+      "•	Receives pull request diffs from GitHub through verified webhooks (HMAC-SHA256) and GitHub App authentication, then sends each review to the React dashboard, flagging risks, security vulnerabilities and suggested fixes. I built the Go backend and the LLM-integration layer of the Python FastAPI service: Claude structured tool use returns risk scores, merge recommendations (safe, caution, block) and line-level findings over a locked JSON contract, secured with a constant-time internal token. •	Persisted review history in PostgreSQL with atomic transactions and exposed it through a rate-limited REST API for the team's React dashboard. •	Verified with Go unit and PostgreSQL integration tests, and packaged with Docker Compose and GitHub Actions CI for all three services",
+    ],
     stack: ["Go", "FastAPI", "LLM integration", "PostgreSQL", "React"],
     cardStack: [],
     stackNote: "",

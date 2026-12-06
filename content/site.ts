@@ -170,7 +170,7 @@ export const copy = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   portraitAlt: "portrait goes here",
-  preloader: "Hello",
+  preloader: "Jerrie's arena",
   experienceTitle: "Work Experience",
   experienceSubtitle: "What I've done so far",
   currentRole: "Current role",
